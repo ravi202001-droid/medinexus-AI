@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MediNexus – The Last-Mile Healthcare Crisis</title>
+<meta name="description" content="MediNexus is an AI-powered medicine supply intelligence platform that predicts shortages and recommends stock transfers between healthcare facilities.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="script.css">
+</head>
+<body>
+<div id="pg"></div><div id="splash"><div><svg id="sl" width="150" height="150" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#3f8a82"/><rect class="q" style="animation-delay:.3s" x="12" y="5" width="8" height="8" rx="2" fill="#f3e3b3"/><rect class="q" style="animation-delay:.6s" x="12" y="19" width="8" height="8" rx="2" fill="#f3e3b3"/><rect class="q" style="animation-delay:.9s" x="5" y="12" width="8" height="8" rx="2" fill="#fff"/><rect class="q" style="animation-delay:1.2s" x="19" y="12" width="8" height="8" rx="2" fill="#fff"/></svg><h1>Medi<span>Nexus</span></h1><div class="bar"><i></i></div></div></div>
+
+<div id="site">
+<header><div class="wrap"><nav>
+<a class="lg1" href="#home"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#3f8a82"/><rect x="12" y="6" width="8" height="8" rx="2" fill="#f3e3b3"/><rect x="12" y="18" width="8" height="8" rx="2" fill="#f3e3b3"/><rect x="6" y="12" width="8" height="8" rx="2" fill="#fff" opacity=".9"/><rect x="18" y="12" width="8" height="8" rx="2" fill="#fff" opacity=".9"/></svg><span>Medi<b>Nexus</b></span></a>
+<div class="r"><select class="city sel" onchange="setCity(this.value)" aria-label="City"><option>Gurugram</option><option>Delhi</option><option>Challenge Demo</option></select><button class="ic" id="theme" aria-label="Theme">🌓</button><button class="btn s" id="sign">Sign in</button><button class="av" id="av"></button>
+<div class="menu" id="menu"><b id="pn"></b><br><small id="pe" style="color:var(--mut)"></small><hr style="border:0;border-top:1px solid var(--line);margin:10px 0"><button class="btn g s" id="out" style="width:100%">Log out</button></div>
+<button class="btn s" onclick="openApp('dash')">Open Command Center</button></div></nav><div class="links"><a href="#problem">The Problem</a><a href="#features">Features</a><a href="#example">Example</a><a href="#sql">Data (SQL)</a><a href="#how">How it works</a><a href="#impact">Impact</a><a href="#feedback">Feedback</a><a href="#contact">Contact</a></div></div></header>
+
+<div class="hero" id="home"><svg class="hbg" viewBox="0 0 700 500" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+       <rect x="330" y="200" width="260" height="260"/>
+       <rect x="250" y="270" width="80" height="190"/>
+       <rect x="590" y="270" width="80" height="190"/>
+       <rect x="445" y="225" width="30" height="90" fill="currentColor"/>
+       <rect x="415" y="255" width="90" height="30" fill="currentColor"/>
+       <rect x="435" y="390" width="50" height="70"/><g stroke-width="2">
+       <rect x="355" y="335" width="30" height="30"/>
+       <rect x="535" y="335" width="30" height="30"/>
+        <rect x="355" y="395" width="30" height="30"/>
+        <rect x="535" y="395" width="30" height="30"/>
+       <rect x="268" y="300" width="44" height="30"/>
+       <rect x="268" y="360" width="44" height="30"/>
+       <rect x="608" y="300" width="44" height="30"/><rect x="608" y="360" width="44" height="30"/></g>
+        <rect x="80" y="320" width="76" height="140" rx="12"/>
+       <rect x="92" y="292" width="52" height="30" rx="6" fill="currentColor"/>
+       <rect x="92" y="355" width="52" height="56" rx="4"/><path d="M118 369v28M104 383h28"/>
+        <g transform="rotate(-28 210 420)"><rect x="165" y="400" width="110" height="42" rx="21"/>
+       <path d="M220 400v42"/></g>
+        <path d="M0 478H130l22-34 26 62 28-54 22 26H700" stroke-width="4"/></svg>
+<div class="wrap"><div class="rv">
+<span class="tag">AI-Powered Supply Chain Intelligence · MediNexus</span>
+<h1>The Last-Mile <span>Healthcare Crisis</span></h1>
+<h2>Preventing Essential Medicine Stockouts Before They Happen</h2>
+<p>MediNexus predicts shortages, identifies surplus stock and intelligently recommends redistribution of medicine across healthcare facilities, with a human approving every action.</p>
+<div class="cta"><button class="btn" onclick="openApp('dash')">Open Command Center</button><button class="btn g" onclick="openApp('sim')">🧪 What-if Simulation</button><button class="btn g" onclick="openChat()">🤖 Ask NexusAI</button></div><div class="qk"><span>Quick jump:</span><a onclick="openApp('dash')">Dashboard</a><a onclick="openApp('alerts')">Alerts</a><a onclick="openApp('inv')">Inventory</a><a onclick="openApp('pred')">Prediction</a><a onclick="openApp('exp')">Expiry</a><a onclick="openApp('redis')">Transfers</a><a onclick="openApp('proc')">Procurement</a><a onclick="openApp('dec')">AI Decisions</a><a onclick="openApp('pat')">Patients</a><a onclick="openApp('ana')">Reports</a></div></div>
+<div class="rad rv"><span class="fl f1">💊 Stock running low</span><span class="fl f2">🔄 Transfer B → A ready</span><span class="fl f3"> ✅ Less expiry wastage </span><small>LIVE RISK RADAR</small><div id="radar"></div><button class="btn s" onclick="openApp('redis')">See recommended transfers</button></div></div>
+<div class="wrap"><div class="stats" id="hs"></div></div></div>
+
+<div class="mq"><div id="mq"></div></div>
+<section id="problem"><div class="wrap"><div class="hd rv"><h2>1. The Real-World Problem</h2><p>Imagine a hospital where a patient needs an essential medicine, but the pharmacy has run out of stock. The medicine may be sitting unused at another nearby facility, yet neither knows. The problem isn’t always that medicines don’t exist. Sometimes available resources are not visible, predicted or allocated efficiently.</p></div>
+<div class="grid g5"><div class="card rv"><div class="i">⏳</div><h3>Unexpected shortages</h3><p>Essential medicines run out without warning.</p></div><div class="card rv"><div class="i">👁️</div><h3>Poor visibility</h3><p>No view of inventory across facilities.</p></div><div class="card rv"><div class="i">🗑️</div><h3>Expiry wastage</h3><p>Poor demand planning lets stock expire.</p></div><div class="card rv"><div class="i">🚚</div><h3>Delayed procurement</h3><p>Replenishment starts too late.</p></div><div class="card rv"><div class="i">🧩</div><h3>Inefficient distribution</h3><p>Available resources are not shared well.</p></div></div>
+<div class="card rv" style="margin-top:20px"><h3>2. The Challenge</h3><p style="font-size:1rem">Build an AI-powered medicine supply intelligence platform that predicts medicine shortages, identifies potential surplus inventory and intelligently recommends stock redistribution between healthcare facilities, using digital inventory records, historical consumption, expiry information and simulated supply-chain data. The objective is to prevent shortages before they happen rather than reacting after stock runs out.</p></div></div></section>
+
+<section id="features" style="background:var(--card)"><div class="wrap"><div class="hd rv"><h2>3. Core Features</h2><p>Click any feature to open it with live data.</p></div><div class="grid" id="fg"></div></div></section>
+
+<section id="example"><div class="wrap"><div class="hd rv"><h2>4. A Realistic Example</h2><p>Three healthcare facilities with the following inventory.</p></div>
+<div class="two"><div class="card rv"><div class="tw"><table><tr><th>Medicine</th><th>Facility A</th><th>Facility B</th><th>Facility C</th></tr><tr><td>Medicine X</td><td><b style="color:var(--terra)">5 units</b></td><td>100 units</td><td>20 units</td></tr><tr><td>Medicine Y</td><td>80 units</td><td>10 units</td><td>15 units</td></tr><tr><td>Medicine Z</td><td>20 units</td><td>15 units</td><td>120 units</td></tr></table></div>
+<p>AI analyses consumption patterns and finds:</p><p>• Facility A may run out of Medicine X in four days.<br>• Facility B has sufficient Medicine X stock.<br>• Some of Facility B’s stock may expire before being consumed.</p></div>
+<div class="card rv"><h3>Recommended action</h3><div class="flow"><div><b>Facility B</b><br><small>surplus</small></div><span>→</span><div><b>Facility A</b><br><small>shortage in 4 days</small></div></div><p>The platform checks stock constraints and generates a transfer proposal for authorised personnel to approve.</p><button class="btn" style="margin-top:14px" onclick="setCity('Challenge Demo');openApp('redis')">Run this example live</button></div></div></div></section>
+
+<section id="sql" style="background:var(--card)"><div class="wrap"><div class="hd rv"><h2>Under the hood: SQL data layer</h2><p>11 tables and 4 views power the predictions. The same logic runs live in this demo.</p></div>
+<div class="two"><div class="card rv"><h3>Database tables</h3><div class="tgs" style="margin-top:10px"><span>facilities</span><span>medicines</span><span>inventory_batches</span><span>consumption_history</span><span>patients</span><span>patient_tests</span><span>payments</span><span>prescriptions</span><span>transfer_requests</span><span>purchase_orders</span><span>alerts</span></div>
+<pre class="code">SELECT facility, medicine, stock,
+       avg_daily_use,
+       ROUND(stock/avg_daily_use,1) AS days_left,
+       risk
+FROM v_stock_cover
+ORDER BY days_left;</pre><button class="btn s" onclick="runSQL()">▶ Run query</button> <button class="btn s g" onclick="navigator.clipboard&&navigator.clipboard.writeText('SELECT * FROM v_stock_cover ORDER BY days_left;')">Copy</button></div>
+<div class="card rv"><h3>Result</h3><div id="sqlr"></div></div></div></div></section>
+
+<section id="how" style="background:var(--card)"><div class="wrap"><div class="hd rv"><h2>How it works</h2></div><div class="steps">
+<div class="card rv"><b>01</b><h3>Connect</h3><p>Facilities share stock, usage and expiry data.</p></div><div class="card rv"><b>02</b><h3>Predict</h3><p>NexusAI estimates days of cover against lead time.</p></div><div class="card rv"><b>03</b><h3>Recommend</h3><p>Transfers and purchase orders are suggested.</p></div><div class="card rv"><b>04</b><h3>Approve</h3><p>A human approves each action. Nothing moves automatically.</p></div></div></div></section>
+
+<section id="impact"><div class="wrap"><div class="hd rv"><h2>Impact at a glance</h2><p>Stock by facility, calculated live from the demo data.</p></div><div class="card rv" id="hc"></div></div></section>
+
+<section id="feedback" style="background:var(--card)"><div class="wrap"><div class="hd rv"><h2>Share your feedback</h2><p>Help us make MediNexus better for healthcare teams.</p></div>
+<div class="card fb rv"><div class="stars" id="st"></div><input id="fn" placeholder="Your name"><textarea id="fm" rows="3" placeholder="What should we improve?"></textarea><button class="btn" id="fs">Submit feedback</button><p id="fo" style="font-weight:600;color:var(--pri2)"></p></div></div></section>
+
+<footer id="contact"><div class="wrap"><div class="cols">
+<div><div class="lg1" style="color:#fff;margin-bottom:10px"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#14a38b"/><rect x="12" y="5" width="8" height="8" rx="2" fill="#fff"/><rect x="12" y="19" width="8" height="8" rx="2" fill="#fff"/><rect x="5" y="12" width="8" height="8" rx="2" fill="#fff"/><rect x="19" y="12" width="8" height="8" rx="2" fill="#fff"/></svg><span>MediNexus</span></div><p>An AI-assisted supply intelligence platform that predicts medicine shortages, reduces wastage and recommends safe stock transfers between healthcare facilities.</p></div>
+<div><h3>Platform</h3><a onclick="openApp('dash')">Command Center</a><a onclick="openApp('pred')">ForeSight</a><a onclick="openApp('redis')">ReRoute</a><a onclick="openApp('proc')">RefillIQ</a><a onclick="openApp('pat')">Patient Desk</a></div>
+<div><h3>Built by</h3><b style="color:#fff">Shagun Bhardwaj</b><p style="margin:2px 0 8px">Dronacharya College of Engineering · Gurugram, India</p><a href="mailto:bhardwajshagun326@gmail.com">bhardwajshagun326@gmail.com</a><a href="https://github.com/ShagunBhardwaj12-hub" target="_blank" rel="noopener">GitHub · ShagunBhardwaj12-hub</a><a href="https://www.linkedin.com/in/shagun-bhardwaj-318a60427" target="_blank" rel="noopener">LinkedIn · Shagun Bhardwaj</a></div></div>
+<div class="cp"><span>© 2026 MediNexus. Built for PromptWars × Technical Community University.</span><span>Demo uses simulated data. Not for clinical use.</span></div></div></footer></div>
+
+<div id="app"><aside><a class="lg1" style="padding:6px 10px"><svg width="28" height="28" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#3f8a82"/><rect x="12" y="6" width="8" height="8" rx="2" fill="#f3e3b3"/><rect x="12" y="18" width="8" height="8" rx="2" fill="#f3e3b3"/><rect x="6" y="12" width="8" height="8" rx="2" fill="#fff"/><rect x="18" y="12" width="8" height="8" rx="2" fill="#fff"/></svg><span>Medi<b>Nexus</b></span></a><div id="nav"></div></aside>
+<main><div class="top"><div><h2 id="vt"></h2><small id="vs" style="color:var(--mut)"></small></div><div class="r"><select id="qj" class="sel" onchange="view(this.value)" aria-label="Quick jump"></select><select class="city sel" onchange="setCity(this.value)" aria-label="City"><option>Gurugram</option><option>Delhi</option><option>Challenge Demo</option></select><button class="ic" onclick="theme()" aria-label="Theme">🌓</button><button class="btn g s" onclick="openApp('alerts')">🔔 <span id="bc"></span></button><button class="btn g s" onclick="closeApp()">← Website</button></div></div><div id="view"></div></main></div>
+
+<button id="top" aria-label="Back to top">↑</button>
+<div id="chat"><div class="chh">NexusAI<small>MediNexus healthcare assistant</small></div><div id="msgs"></div><div class="chips" id="chips"></div><div class="cf"><input id="ci" placeholder="Ask about stock, expiry, transfers, patients…"><button class="btn s" id="cb">Send</button></div></div>
+<button id="fab" aria-label="Open NexusAI">🤖</button>
+<div class="modal" id="modal"><div class="box"><h2>Sign in</h2><p style="color:var(--mut);margin-top:4px">Create your profile (saved in this browser only).</p><input id="sn" placeholder="Full name"><input id="se" type="email" placeholder="Email"><input id="sp" type="password" placeholder="Password"><button class="btn" id="go" style="width:100%">Sign in</button><p id="er" style="color:#b9503d;margin:8px 0 0"></p><button class="btn g" id="cl" style="width:100%;margin-top:8px">Cancel</button></div></div>
+
+<script>
+// OPTIONAL: paste your Anthropic API key between the quotes to let NexusAI answer open-ended questions.
+// Never publish this file online with your key inside.
+window.NEXUS_API_KEY="";
+</script>
+<script>
+const $=s=>document.querySelector(s),ST={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const CITY={Gurugram:{fc:["Gurugram Civil Hospital","Sector 14 Clinic","Sohna Health Centre"],fs:["Civil Hospital","Sector 14","Sohna HC"],m:[{n:"Paracetamol 500mg",s:[1500,260,80],u:[60,25,20],e:[220,170,35],l:4,c:2},{n:"Amoxicillin 250mg",s:[180,320,150],u:[40,30,12],e:[300,240,200],l:7,c:6},{n:"Insulin Glargine",s:[90,40,12],u:[10,5,2],e:[120,90,150],l:6,c:350},{n:"ORS Sachet",s:[900,150,500],u:[30,25,10],e:[400,300,45],l:3,c:1},{n:"Metformin 500mg",s:[600,420,60],u:[40,28,12],e:[260,190,210],l:5,c:3},{n:"Salbutamol Inhaler",s:[60,95,20],u:[8,4,3],e:[150,50,180],l:8,c:120},{n:"Ceftriaxone Inj",s:[400,300,150],u:[25,8,10],e:[90,25,120],l:5,c:28},{n:"Atorvastatin 10mg",s:[700,500,300],u:[30,22,14],e:[300,260,100],l:6,c:4}]},
+Delhi:{fc:["Delhi Central Hospital","Dwarka Clinic","Rohini Health Centre"],fs:["Central Hosp.","Dwarka","Rohini HC"],m:[{n:"Paracetamol 500mg",s:[2100,1400,150],u:[85,20,22],e:[240,40,180],l:4,c:2},{n:"Amoxicillin 250mg",s:[110,1300,200],u:[40,25,12],e:[300,200,210],l:7,c:6},{n:"Insulin Glargine",s:[70,55,30],u:[9,6,3],e:[110,100,140],l:6,c:350},{n:"ORS Sachet",s:[1200,300,420],u:[40,25,9],e:[380,300,35],l:3,c:1},{n:"Metformin 500mg",s:[500,380,45],u:[38,25,12],e:[250,180,200],l:5,c:3},{n:"Salbutamol Inhaler",s:[75,30,60],u:[8,5,3],e:[150,140,60],l:8,c:120},{n:"Ceftriaxone Inj",s:[500,120,200],u:[22,8,10],e:[85,30,110],l:5,c:28},{n:"Atorvastatin 10mg",s:[800,350,260],u:[35,20,12],e:[300,250,90],l:6,c:4}]},
+"Challenge Demo":{fc:["Facility A","Facility B","Facility C"],fs:["Facility A","Facility B","Facility C"],m:[{n:"Medicine X",s:[5,100,20],u:[1.25,2,3],e:[100,30,90],l:5,c:12},{n:"Medicine Y",s:[80,10,15],u:[4,2,2],e:[90,60,60],l:4,c:25},{n:"Medicine Z",s:[20,15,120],u:[3,2,4],e:[60,60,40],l:5,c:8}]}};
+let FC,FS,M,city='Gurugram';
+function loadCity(c){city=CITY[c]?c:'Gurugram';ST.set('mn_city',city);FC=CITY[city].fc;FS=CITY[city].fs;M=JSON.parse(JSON.stringify(CITY[city].m));document.querySelectorAll('.city').forEach(x=>x.value=city)}
+function setCity(c){loadCity(c);Object.keys(done).forEach(k=>delete done[k]);Object.keys(po).forEach(k=>delete po[k]);landing();if($('#app').classList.contains('on'))view(cur)}
+loadCity(ST.get('mn_city')||'Gurugram');
+const done={},po={},fmt=n=>Math.round(n).toLocaleString('en-IN');
+function rows(){const r=[];M.forEach((m,i)=>FC.forEach((f,j)=>{const s=m.s[j],u=m.u[j],d=s/u,st=d<m.l?'Critical':d<m.l*1.6?'High':'Healthy',tg=u*(m.l+30);r.push({i,j,m:m.n,f:FC[j],fs:FS[j],s,u,d,l:m.l,st,e:m.e[j],ex:Math.max(0,Math.round(s-u*m.e[j])),sur:Math.max(0,Math.floor(s-tg)),need:Math.max(0,Math.ceil(tg-s)),c:m.c})}));return r}
+const pill=s=>`<span class="pill ${s}">${s}</span>`,tbl=(h,b)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${b}</table></div>`;
+function bars(L,S){const H=200,mx=Math.max(...S.flatMap(s=>s.v),1),g=570/L.length,bw=g*.72/S.length;let h='<svg viewBox="0 0 600 226" class="ch">';[0,.5,1].forEach(t=>{const y=H-t*(H-14);h+=`<line x1="30" x2="600" y1="${y}" y2="${y}"/><text x="0" y="${y+3}">${fmt(mx*t)}</text>`});L.forEach((l,i)=>{S.forEach((s,j)=>{const b=s.v[i]/mx*(H-14);h+=`<rect x="${32+i*g+g*.14+j*bw}" y="${H-b}" width="${bw-3}" height="${b}" rx="3" fill="${s.c}"/>`});h+=`<text x="${32+i*g+g/2}" y="218" text-anchor="middle">${l}</text>`});return h+`</svg><div class="lgd">${S.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')}</div>`}
+function line(L,S){const H=190,mx=Math.max(...S.flatMap(s=>s.v),1),g=560/(L.length-1);let h='<svg viewBox="0 0 600 226" class="ch">';[0,.5,1].forEach(t=>{const y=H-t*(H-14);h+=`<line x1="34" x2="600" y1="${y}" y2="${y}"/><text x="0" y="${y+3}">${fmt(mx*t)}</text>`});S.forEach(s=>{h+=`<polyline fill="none" stroke="${s.c}" stroke-width="3" stroke-linejoin="round" points="${s.v.map((v,i)=>`${36+i*g},${H-v/mx*(H-14)}`).join(' ')}"/>`});L.forEach((l,i)=>{if(i%2==0)h+=`<text x="${36+i*g}" y="216" text-anchor="middle">${l}</text>`});return h+`</svg><div class="lgd">${S.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')}</div>`}
+const C={p:'#22d3ee',g:'#f59e0b',t:'#f87171',s:'#34d399'};
+const alerts=()=>{const a=[];rows().forEach(r=>{const id=r.i+'-'+r.j;if(r.st!='Healthy')a.push({id:'s'+id,sev:r.st,t:'Shortage risk',x:`${r.m} at ${r.fs}: about ${r.d.toFixed(1)} days left, lead time ${r.l} days.`});if(r.ex>0)a.push({id:'e'+id,sev:'High',t:'Expiry risk',x:`${r.m} at ${r.fs}: ${fmt(r.ex)} units may expire unused in ${r.e} days.`})});return a.filter(x=>!done[x.id])};
+function trans(){const R=rows(),t=[];R.filter(r=>r.need>0&&r.st!='Healthy').forEach(r=>{const d=R.filter(x=>x.i==r.i&&x.j!=r.j&&x.sur>0).sort((a,b)=>b.sur-a.sur)[0];if(d){const q=Math.min(d.sur,r.need);if(q>0)t.push({r,d,q})}});return t}
+function orders(){return rows().filter(r=>r.need>0&&r.st!='Healthy').map(r=>({r,q:Math.ceil(r.need/10)*10}))}
+// patients
+const DEP=['General Medicine','Cardiology','Orthopaedics','Paediatrics','Gynaecology','ENT','Emergency'],TESTS=['Blood test','ECG','X-Ray','Ultrasound','Urine test','MRI / CT'],PM=['Cash','UPI','Card','Insurance'];
+let P=JSON.parse(ST.get('mn_pat')||'null')||[{n:'Rohan Mehta',a:42,d:'Cardiology',w:'Chest pain on exertion',i:'History of high blood pressure',t:['ECG','Blood test'],amt:1800,mode:'UPI',paid:1,med:'',q:0,f:0},{n:'Anjali Verma',a:8,d:'Paediatrics',w:'Fever for 3 days',i:'No known allergies',t:['Blood test','Urine test'],amt:900,mode:'Cash',paid:0,med:'',q:0,f:1},{n:'Suresh Kumar',a:61,d:'Orthopaedics',w:'Knee pain after a fall',i:'Diabetic, needs scan',t:['X-Ray','MRI / CT'],amt:4200,mode:'Insurance',paid:0,med:'',q:0,f:0}];
+
+const sP=()=>ST.set('mn_pat',JSON.stringify(P));
+
+const V={
+dash(){const R=rows(),tot=R.reduce((a,r)=>a+r.s,0),risk=R.filter(r=>r.d<=7).length,exr=R.filter(r=>r.ex>0).sort((a,b)=>b.ex*b.c-a.ex*a.c),tr=trans(),or=orders(),crit=R.filter(r=>r.st!='Healthy').sort((a,b)=>a.d-b.d),sh=crit.length,sav=tr.reduce((a,x)=>a+x.q*x.r.c,0);
+const rec=(cls,t,x,b,v)=>`<div class="ai-r" style="border-color:${cls}"><b>${t}</b><span>${x}</span><br><button class="btn s g" onclick="view('${v}')">${b}</button></div>`,c0=crit[0],t0=tr[0],o0=or[0];
+return `<div class="four">${[[fmt(tot),'Units tracked'],[risk,'At risk of stockout (within 7 days)'],[exr.length,'Batches at expiry risk'],[tr.length,'Suggested transfers']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>
+<div class="three"><div class="card"><h3>Predictive stockout forecast</h3>${line(Array.from({length:15},(_,i)=>'D'+i),crit.slice(0,3).map((r,k)=>({n:r.m.split(' ')[0]+' · '+r.fs,c:[C.t,C.g,C.p][k],v:Array.from({length:15},(_,i)=>Math.max(0,r.s-r.u*i))})))}</div>
+<div class="card"><h3>Facility inventory overview</h3>${bars(FS,[{n:'Units in stock',c:C.p,v:FS.map((f,j)=>M.reduce((a,m)=>a+m.s[j],0))}])}</div>
+<div class="card"><h3>AI recommendations</h3>${c0?rec('var(--terra)','Prevent stockout: '+c0.m,`${c0.fs} may run out in ${c0.d.toFixed(1)} days.`,'Take action','dec'):''}${t0?rec('var(--pri)','Redistribute resources',`Transfer ${fmt(t0.q)} units of ${t0.r.m} from ${t0.d.fs} to ${t0.r.fs}.`,'View plan','redis'):''}${o0?rec('var(--gold)','Procurement suggestion',`Order ${fmt(o0.q)} units of ${o0.r.m} for ${o0.r.fs} (lead time ${o0.r.l} days).`,'Review','proc'):''}${c0||t0||o0?'':'<div class="ai-r">All stock healthy ✅</div>'}</div></div>
+<div class="three"><div class="card"><h3>Inventory &amp; expiry analysis</h3>${tbl(['Medicine','Facility','Units at risk','Expires in'],exr.slice(0,4).map(r=>`<tr><td>${r.m}</td><td>${r.fs}</td><td>${fmt(r.ex)}</td><td>${r.e}d</td></tr>`).join('')||'<tr><td colspan="4">No expiry risk</td></tr>')}</div>
+<div class="card"><h3>Smart redistribution plan</h3>${t0?`<div class="flow"><div><b>${t0.d.fs}</b><br><small>${fmt(t0.d.s)} units</small></div><span>→</span><div><b>${t0.r.fs}</b><br><small>${fmt(t0.r.s)} units</small></div></div><p style="text-align:center">${t0.r.m}: move ${fmt(t0.q)} units. Needs human approval.</p><div style="text-align:center"><button class="btn s" onclick="view('redis')">Open transfers</button></div>`:'<p>No transfers needed right now.</p>'}</div>
+<div class="card"><h3>Expected impact</h3><div class="imp"><div><b>${sh?Math.round(tr.length/sh*100):0}%</b><span>Shortages fixable by transfer</span></div><div><b>₹${fmt(sav)}</b><span>Purchases avoided</span></div><div><b>${P.length}</b><span>Patients served</span></div></div></div></div>
+<h3>Needs attention</h3>${tbl(['Medicine','Facility','Days left','Status'],crit.slice(0,6).map(r=>`<tr><td>${r.m}</td><td>${r.fs}</td><td>${r.d.toFixed(1)}</td><td>${pill(r.st)}</td></tr>`).join(''))}`},
+alerts(){const a=alerts();return a.length?tbl(['Severity','Type','Details','Action'],a.map(x=>`<tr><td>${pill(x.sev)}</td><td>${x.t}</td><td>${x.x}</td><td><button class="btn s g" onclick="done['${x.id}']=1;view('alerts')">Mark resolved</button></td></tr>`).join('')):'<div class="card">🎉 All alerts are resolved.</div>'},
+inv(){const q=(window._q||'').toLowerCase();return `<div class="r" style="flex-wrap:wrap;margin-bottom:10px"><input placeholder="Search medicine…" value="${window._q||''}" oninput="window._q=this.value;clearTimeout(window._t);window._t=setTimeout(()=>{view('inv');const e=$('#view input');e.focus();e.setSelectionRange(99,99)},250)" style="max-width:280px;margin:0"><button class="btn g s" onclick="resetData()">Reset ${city} demo data</button></div><p style="color:var(--mut);margin:0">Tip: change any stock number below and every graph, alert and prediction updates instantly.</p>`+tbl(['Medicine',...FS,'Total','Unit cost','Value'],M.map((m,i)=>[m,i]).filter(x=>x[0].n.toLowerCase().includes(q)).map(([m,i])=>{const t=m.s.reduce((a,b)=>a+b,0);return `<tr><td><b>${m.n}</b></td>${m.s.map((x,j)=>`<td><input class="ed" type="number" min="0" value="${x}" onchange="ed(${i},${j},this.value)"></td>`).join('')}<td>${fmt(t)}</td><td>₹${m.c}</td><td>₹${fmt(t*m.c)}</td></tr>`}).join(''))+`<div class="card"><h3>Add a medicine</h3><div class="addf"><input id="an" placeholder="Medicine name"><input id="as" type="number" placeholder="Total stock"><input id="au" type="number" placeholder="Daily use (all)"><input id="al" type="number" placeholder="Lead time (days)"><input id="ac" type="number" placeholder="Unit cost ₹"><button class="btn" onclick="addMed()">Add</button></div></div>`},
+pred(){const R=rows(),k=Math.min(window._m??0,M.length-1),m=M[k];return `<select onchange="window._m=+this.value;view('pred')" style="max-width:260px">${M.map((x,i)=>`<option value="${i}"${i==k?' selected':''}>${x.n}</option>`).join('')}</select>
+<div class="card">${line(Array.from({length:15},(_,i)=>'D'+i),FS.map((f,j)=>({n:f,c:[C.p,C.g,C.t][j],v:Array.from({length:15},(_,i)=>Math.max(0,m.s[j]-m.u[j]*i))})))}</div>`+tbl(['Medicine','Facility','Stock','Daily use','Days left','Lead time','Stock-out date','Risk'],R.sort((a,b)=>a.d-b.d).map(r=>{const d=new Date();d.setDate(d.getDate()+Math.floor(r.d));return `<tr><td>${r.m}</td><td>${r.fs}</td><td>${fmt(r.s)}</td><td>${+r.u.toFixed(1)}</td><td>${r.d.toFixed(1)}</td><td>${r.l}d</td><td>${d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</td><td>${pill(r.st)}</td></tr>`}).join(''))},
+exp(){const ALL=rows().map(r=>({...r,ex:Math.max(0,Number.isFinite(r.ex)?r.ex:0),e:Number.isFinite(+r.e)?+r.e:60})),R=ALL.filter(r=>r.ex>0).sort((a,b)=>b.ex*b.c-a.ex*a.c),v=R.reduce((a,r)=>a+r.ex*r.c,0),bucket=[{n:'0–30 days',lo:0,hi:30},{n:'31–60 days',lo:31,hi:60},{n:'61–90 days',lo:61,hi:90},{n:'90+ days',lo:91,hi:1e9}],bv=bucket.map(b=>ALL.filter(r=>r.e>=b.lo&&r.e<=b.hi).reduce((a,r)=>a+Math.max(0,Math.min(r.s,r.s-r.u*r.e)),0)),mv=M.map(m=>({n:m.n,v:ALL.filter(r=>r.m===m.n).reduce((a,r)=>a+r.ex,0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,8);return `<div class="four"><div class="kpi"><b>${R.length}</b><span>Medicine-facility lines at risk</span></div><div class="kpi"><b>${fmt(R.reduce((a,r)=>a+r.ex,0))}</b><span>Estimated units at risk</span></div><div class="kpi"><b>₹${fmt(v)}</b><span>Estimated value at risk</span></div><div class="kpi"><b>${ALL.filter(r=>r.e<=90).length}</b><span>Lines expiring within 90 days</span></div></div><div class="two" style="margin-top:14px"><div class="card"><h3>Expiry timeline · estimated units</h3>${bars(bucket.map(b=>b.n),[{n:'Estimated units',c:C.t,v:bv}])}</div><div class="card"><h3>Medicine-wise expiry exposure</h3>${mv.length?bars(mv.map(x=>x.n.split(' ').slice(0,2).join(' ')),[{n:'Units at risk',c:C.g,v:mv.map(x=>x.v)}]):'<p style="color:var(--mut)">No estimated expiry exposure in this view.</p>'}</div></div><div class="card" style="margin-top:14px"><h3>Facility-wise expiry exposure</h3>${bars(FS,[{n:'Estimated units at risk',c:C.p,v:FS.map(f=>R.filter(r=>r.fs===f).reduce((a,r)=>a+r.ex,0))}])}</div>`+tbl(['Medicine','Facility','Estimated expiry in','Estimated units at risk','Estimated value','Suggested action'],R.map(r=>`<tr><td>${r.m}</td><td>${r.fs}</td><td>${r.e} days</td><td>${fmt(r.ex)}</td><td>₹${fmt(r.ex*r.c)}</td><td>${r.e<40?'Prioritise use / review transfer':'Apply FEFO'}</td></tr>`).join('')||'<tr><td colspan="6">No estimated expiry exposure for the selected city.</td></tr>')},
+redis(){const t=trans();return (t.length?'':'<div class="card">No transfers needed right now.</div>')+tbl(['Medicine','From (surplus)','To (shortage)','Quantity','Status'],t.map((x,n)=>{const k='t'+x.r.i+'-'+x.r.j;return `<tr><td>${x.r.m}</td><td>${x.d.fs}</td><td>${x.r.fs}</td><td>${fmt(x.q)}</td><td>${done[k]?pill('Done'):`<button class="btn s" onclick="doT(${x.r.i},${x.d.j},${x.r.j},${x.q})">Approve transfer</button>`}</td></tr>`}).join(''))+'<p style="color:var(--mut)">Transfers only happen after a human approves them. Approving updates live stock across the site.</p>'},
+proc(){const o=orders();return (o.length?'':'<div class="card">No purchases needed. Stock covers lead time everywhere.</div>')+tbl(['Medicine','Facility','Reason','Order qty','Est. cost','Status'],o.map(x=>{const k=x.r.i+'-'+x.r.j;return `<tr><td>${x.r.m}</td><td>${x.r.fs}</td><td>${pill(x.r.st)} ${x.r.d.toFixed(1)}d cover</td><td>${fmt(x.q)}</td><td>₹${fmt(x.q*x.r.c)}</td><td>${po[k]?pill('Done'):`<button class="btn s" onclick="po['${k}']=1;view('proc')">Create PO</button>`}</td></tr>`}).join(''))+'<p style="color:var(--mut)">Quantities cover lead time plus 30 days of use. Try redistribution first to save money.</p>'},
+dec(){const R=rows(),S=R.filter(r=>r.st!='Healthy').sort((a,b)=>a.d-b.d);return S.length?`<div class="grid">${S.map(r=>{const d=R.filter(x=>x.i==r.i&&x.j!=r.j&&x.sur>0).sort((a,b)=>b.sur-a.sur)[0];return `<div class="card">${pill(r.st)}<h3 style="margin-top:8px">${r.m} · ${r.fs}</h3><p><b>Why:</b> ${fmt(r.s)} units at ${+r.u.toFixed(1)}/day gives ${r.d.toFixed(1)} days, but restocking takes ${r.l} days.</p><p><b>Affected:</b> ${r.f}</p><p><b>Action:</b> ${d?`Transfer from ${d.fs} (surplus ${fmt(d.sur)} units${d.ex>0?', some may expire unused':''}).`:`Raise a purchase order of ${fmt(Math.ceil(r.need/10)*10)} units.`}</p></div>`}).join('')}</div>`:'<div class="card">No shortage risks right now.</div>'},
+pat(){const rev=P.filter(p=>p.paid).reduce((a,p)=>a+p.amt,0),pend=P.filter(p=>!p.paid).reduce((a,p)=>a+p.amt,0),tn=P.reduce((a,p)=>a+p.t.length,0),o=a=>a.map(x=>`<option>${x}</option>`).join('');
+return `<div class="four">${[[P.length,'Patients registered'],['₹'+fmt(rev),'Payments collected'],['₹'+fmt(pend),'Payments pending'],[tn,'Tests ordered']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>
+<div class="card" style="margin-top:16px"><h3>Register a patient</h3><div class="pf">
+<div><label class="l">Patient name</label><input id="pn1"></div><div><label class="l">Age</label><input id="pa" type="number" min="0"></div><div><label class="l">Department</label><select id="pd">${o(DEP)}</select></div><div><label class="l">Facility</label><select id="pf">${FS.map((f,j)=>`<option value="${j}">${f}</option>`).join('')}</select></div>
+<div class="w2"><label class="l">Reason for visit</label><input id="pw" placeholder="e.g. chest pain, fever"></div><div class="w2"><label class="l">Other info</label><input id="pi" placeholder="history, allergies, notes"></div>
+<div class="w4"><label class="l">Tests required</label><div class="tk">${TESTS.map(t=>`<label><input type="checkbox" value="${t}">${t}</label>`).join('')}</div></div>
+<div><label class="l">Payment amount ₹</label><input id="pm" type="number" min="0"></div><div><label class="l">Payment mode</label><select id="pmo">${o(PM)}</select></div><div><label class="l">Payment status</label><select id="ps"><option>Pending</option><option>Paid</option></select></div><div><label class="l">Medicine given (optional)</label><select id="pmed"><option value="">None</option>${M.map((m,i)=>`<option value="${i}">${m.n}</option>`).join('')}</select></div>
+<div><label class="l">Medicine qty</label><input id="pq" type="number" min="0"></div></div><button class="btn" onclick="addPat()">Save patient</button> <small id="pe2" style="color:var(--terra)"></small>
+<p style="color:var(--mut);font-size:.85rem;margin:8px 0 0">If a medicine is given, its quantity is deducted from that facility’s stock, so predictions and alerts update.</p></div>`+
+tbl(['Patient','Age','Department','Reason','Info','Tests required','Payment','Status',''],P.map((p,i)=>`<tr><td><b>${p.n}</b></td><td>${p.a||'-'}</td><td>${p.d}</td><td>${p.w}</td><td>${p.i||'-'}</td><td>${p.t.length?p.t.map(t=>`<span class="pill Info">${t}</span>`).join(''):'-'}</td><td>₹${fmt(p.amt)} · ${p.mode}</td><td>${p.paid?'<span class="pill Healthy">Paid</span>':`<button class="btn s g" onclick="P[${i}].paid=1;sP();view('pat')">Mark paid</button>`}</td><td><button class="btn s g" onclick="P.splice(${i},1);sP();view('pat')">✕</button></td></tr>`).join(''))},
+ana(){const R=rows(),val=M.map(m=>m.s.reduce((a,b)=>a+b,0)*m.c),sav=trans().reduce((a,x)=>a+x.q*x.r.c,0);return `<button class="btn s" onclick="csv()" style="margin-bottom:12px">⬇ Download CSV report</button><div class="four"><div class="kpi"><b>₹${fmt(val.reduce((a,b)=>a+b,0))}</b><span>Inventory value</span></div><div class="kpi"><b>₹${fmt(sav)}</b><span>Purchases avoidable by transfers</span></div><div class="kpi"><b>${R.filter(r=>r.st=='Healthy').length}/${R.length}</b><span>Healthy stock lines</span></div><div class="kpi"><b>${Object.keys(done).length+Object.keys(po).length}</b><span>Actions taken</span></div></div>
+<div class="two"><div class="card"><h3>Inventory value by medicine (₹)</h3>${bars(M.map(m=>m.n.split(' ')[0]),[{n:'Value',c:C.p,v:val}])}</div><div class="card"><h3>Average days of cover</h3>${bars(FS,[{n:'Days of cover',c:C.g,v:FS.map((f,j)=>M.reduce((a,m)=>a+m.s[j]/m.u[j],0)/M.length)}])}</div></div>`},
+ai(){return `<div class="grid">${['Medicine inventory questions','Low stock medicines','Expiring medicines','Hospital stock comparison','Patient and payment summary','Common healthcare FAQs','Explain the dashboard','How the site works','Feedback'].map(x=>`<div class="card c" onclick="openChat('${x}')"><div class="i">🤖</div><h3>${x}</h3><p>Ask NexusAI</p></div>`).join('')}</div>`}};
+const NAV=[['OVERVIEW',[['dash','📊','Dashboard'],['alerts','🔔','Alerts & Notifications']]],['INTELLIGENCE',[['inv','💊','Medicine Inventory'],['pred','📈','Stockout Prediction'],['exp','⏰','Expiry Management'],['redis','🔄','Smart Redistribution'],['dec','🧠','AI Decision Intelligence'],['sim','🧪','What-if Simulation']]],['MANAGEMENT',[['proc','🛒','Procurement'],['audit','🧾','Audit & Transfers'],['ana','📑','Analytics & Reports']]],['ASSISTANT',[['ai','🤖','AI Healthcare Assistant']]],['OPTIONAL MODULE',[['pat','🧑‍⚕️','Patients']]]];
+const T={};NAV.forEach(g=>g[1].forEach(x=>T[x[0]]=x[2]));let cur='dash';
+function view(id){cur=id;$('#vt').textContent=T[id];$('#vs').textContent='Command Center › '+T[id]+' · '+city;$('#qj').innerHTML=Object.keys(T).map(k=>`<option value="${k}"${k==id?' selected':''}>Go to: ${T[k]}</option>`).join('');const h=V[id]();if(h&&h.then){$('#view').innerHTML='<div class="card">Loading from backend…</div>';h.then(x=>{if(cur==id){$('#view').innerHTML=x;document.querySelectorAll('#view .kpi b').forEach(cu)}}).catch(()=>{if(cur==id)$('#view').innerHTML='<div class="card">Backend not reachable. Start the FastAPI server.</div>'})}else{$('#view').innerHTML=h;document.querySelectorAll('#view .kpi b').forEach(cu)}$('#nav').innerHTML=NAV.map(g=>`<h4>${g[0]}</h4>`+g[1].map(x=>`<a class="${x[0]==id?'on':''}" onclick="view('${x[0]}')">${x[1]} ${x[2]}</a>`).join('')).join('');$('#bc').textContent=alerts().length;scrollTo(0,0)}
+function ed(i,j,v){M[i].s[j]=Math.max(0,+v||0);view('inv');landing()}
+
+function resetData(){setCity(city)}
+
+function addMed(){const n=$('#an').value.trim(),a=+$('#as').value,u=+$('#au').value,l=+$('#al').value||5,c=+$('#ac').value||1;if(!n||!(a>0)||!(u>0)){$('#an').placeholder='Enter name, stock and daily use';return}M.push({n,s:[0,1,2].map(()=>Math.round(a/3)),u:[0,1,2].map(()=>Math.max(.1,u/3)),e:[180,180,180],l,c});view('inv');landing()}
+function addPat(){const n=$('#pn1').value.trim(),w=$('#pw').value.trim();if(!n||!w){$('#pe2').textContent='Enter patient name and reason for visit.';return}
+
+const p={n,a:+$('#pa').value||0,d:$('#pd').value,w,i:$('#pi').value.trim(),t:[...document.querySelectorAll('.tk input:checked')].map(x=>x.value),amt:+$('#pm').value||0,mode:$('#pmo').value,paid:$('#ps').value=='Paid'?1:0,med:$('#pmed').value,q:+$('#pq').value||0,f:+$('#pf').value};
+if(p.med!==''&&p.q>0){const s=M[+p.med].s;s[p.f]=Math.max(0,s[p.f]-p.q)}P.unshift(p);sP();view('pat');landing()}
+async function csv(){const t='Medicine,Facility,Stock,DailyUse,DaysLeft,Status,UnitsAtExpiryRisk\n'+rows().map(r=>[r.m,r.f,r.s,r.u,r.d.toFixed(1),r.st,r.ex].join(',')).join('\n'),fn='medinexus-report-'+city+'.csv';try{if(typeof claude!='undefined'){const d=await claude.use('downloads');if(d){await d.save({filename:fn,data:t});return}}}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=fn;a.click()}
+
+function doT(i,f,t,q){M[i].s[f]-=q;M[i].s[t]+=q;done['t'+i+'-'+t]=1;view('redis');landing()}
+
+function openApp(id){$('#site').style.display='none';$('#app').classList.add('on');view(id)}
+
+function closeApp(){$('#app').classList.remove('on');$('#site').style.display='';landing();scrollTo(0,0)}
+
+function theme(){const d=document.documentElement;d.dataset.theme=getComputedStyle(d).colorScheme=='dark'?'light':'dark';view(cur)}$('#theme').onclick=theme;
+
+const FT=[['pred','📈','Predictive Stockout Intelligence','AI reads consumption and stock to predict which medicines run out, and when.'],['exp','⏰','Medicine Expiry Intelligence','Spot medicines nearing expiry and cut avoidable wastage.'],['redis','🔄','Smart Resource Redistribution','Match surplus facilities with shortage facilities, with human approval.'],['proc','🛒','Intelligent Procurement Planning','Purchase suggestions from trends, stock, demand and lead time.'],['dec','🧠','AI Decision Intelligence','Explains why a shortage may occur, who is affected and what to do.'],['sim','🧪','What-if Simulation','Test a 30% demand spike or a delayed supplier before it happens.'],['dash','📊','Command Dashboard','One live view of stock, risks, forecasts and impact.'],['inv','💊','Smart Medicine Inventory','Every facility’s stock, cost and value in one editable table.'],['pat','🧑‍⚕️','Patient Desk','Reason for visit, department, tests required and payment for each patient.'],['alerts','🔔','Smart Alert Center','Prioritised alerts you can resolve in a click.'],['ana','📑','Analytics & Reports','Graphs for value, cover and savings, with CSV export.'],['ai','🤖','NexusAI Assistant','Ask questions in plain language, get answers from your data.']];
+$('#fg').innerHTML=FT.map((f,n)=>`<div class="card c rv" onclick="openApp('${f[0]}')"><div class="i">${f[1]}</div><h3>${n<5?(n+1)+'. ':''}${f[2]}</h3><p>${f[3]}</p></div>`).join('');
+
+function landing(){setTimeout(()=>{tick();document.querySelectorAll('#hs .kpi b').forEach(cu);runSQL()},0);const R=rows(),sh=R.filter(r=>r.st!='Healthy').sort((a,b)=>a.d-b.d);
+$('#radar').innerHTML=`<p style="margin:6px 0;color:var(--mut)">${sh.length} need attention</p>`+(sh.slice(0,2).map(r=>`<div class="ri">${pill(r.st)}<b>${r.fs} · ${r.m}</b><span>About ${r.d.toFixed(1)} days of stock left. Lead time ${r.l} days.</span></div>`).join('')||'<div class="ri">All stock healthy ✅</div>');
+$('#hs').innerHTML=[[FC.length,'Facilities connected'],[fmt(R.reduce((a,r)=>a+r.s,0)),'Usable units tracked'],[sh.length,'Shortage risks detected'],[fmt(R.reduce((a,r)=>a+r.ex,0)),'Units at risk of expiring unused']].map(k=>`<div class="kpi rv in"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+$('#hc').innerHTML=bars(M.map(m=>m.n.split(' ')[0]+(m.n.split(' ')[0]=='Medicine'?' '+m.n.split(' ')[1]:'')),FS.map((f,j)=>({n:f,c:[C.p,C.g,C.t][j],v:M.map(m=>m.s[j])})))}
+landing();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+addEventListener('scroll',()=>{$('#top').style.display=scrollY>400?'block':'none'});$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const hide=()=>$('#splash').classList.add('out');setTimeout(hide,3200);$('#splash').onclick=hide;
+function ui(){const u=JSON.parse(ST.get('mn_user')||'null');$('#sign').style.display=u?'none':'';$('#av').style.display=u?'block':'none';if(u){$('#av').textContent=u.name[0].toUpperCase();$('#pn').textContent=u.name;$('#pe').textContent=u.email}$('#menu').classList.remove('open')}
+$('#sign').onclick=()=>$('#modal').classList.add('open');$('#cl').onclick=()=>$('#modal').classList.remove('open');
+$('#go').onclick=()=>{const n=$('#sn').value.trim(),e=$('#se').value.trim();if(!n||!/\S+@\S+\.\S+/.test(e)||$('#sp').value.length<4){$('#er').textContent='Enter name, valid email and a 4+ character password.';return}ST.set('mn_user',JSON.stringify({name:n,email:e}));$('#er').textContent='';$('#modal').classList.remove('open');ui()};
+$('#av').onclick=()=>$('#menu').classList.toggle('open');$('#out').onclick=()=>{ST.del('mn_user');ui()};ui();
+
+let rate=0;for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='★';b.onclick=()=>{rate=i;[...$('#st').children].forEach((x,j)=>x.classList.toggle('on',j<i))};$('#st').append(b)}
+$('#fs').onclick=()=>{if(!rate||!$('#fm').value.trim()){$('#fo').textContent='Please add a rating and a short comment.';return}$('#fo').textContent='Thank you'+($('#fn').value.trim()?', '+$('#fn').value.trim():'')+'! Your feedback was recorded.';$('#fm').value='';$('#fn').value=''}
+
+const msgs=$('#msgs'),Q=['Medicine inventory questions','Low stock medicines','Expiring medicines','Hospital stock comparison','Patient and payment summary','Common healthcare FAQs','Explain the dashboard','How the site works','Feedback'];
+
+const add=(t,c)=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;msgs.append(d);msgs.scrollTop=msgs.scrollHeight;return d};
+const LS=a=>a.length?a.map(x=>'• '+x).join('\n'):'None right now.';
+
+function local(q){q=q.toLowerCase();const R=rows();
+if(/patient|payment|test|department/.test(q))return`${P.length} patients registered. Payments collected ₹${fmt(P.filter(p=>p.paid).reduce((a,p)=>a+p.amt,0))}, pending ₹${fmt(P.filter(p=>!p.paid).reduce((a,p)=>a+p.amt,0))}. Tests ordered: ${P.reduce((a,p)=>a+p.t.length,0)}. Open Patients to add or edit.`;
+if(/low|short|stock.?out|running out/.test(q))return'Low stock right now:\n'+LS(R.filter(r=>r.st!='Healthy').sort((a,b)=>a.d-b.d).map(r=>`${r.m} at ${r.fs}: ${r.d.toFixed(1)} days left (lead time ${r.l}d), ${r.st}`))+'\n\nOpen Smart Redistribution to approve transfers.';
+if(/expir/.test(q))return'Medicines likely to expire unused:\n'+LS(R.filter(r=>r.ex>0).map(r=>`${r.m} at ${r.fs}: ${fmt(r.ex)} units, expires in ${r.e} days`))+'\n\nUse first-expiry-first-out and transfer if another facility needs it.';
+if(/compar|hospital|facilit/.test(q))return'Stock comparison:\n'+LS(FC.map((f,j)=>{const t=M.reduce((a,m)=>a+m.s[j],0),d=M.reduce((a,m)=>a+m.s[j]/m.u[j],0)/M.length;return`${f}: ${fmt(t)} units, average ${d.toFixed(1)} days of cover`}));
+if(/inventor|medicine|how many|total/.test(q)&&!/dashboard|how.*(site|work)/.test(q))return`We track ${M.length} medicines across ${FC.length} facilities: ${fmt(R.reduce((a,r)=>a+r.s,0))} units worth about ₹${fmt(M.reduce((a,m)=>a+m.s.reduce((x,y)=>x+y,0)*m.c,0))}. Ask me about a medicine by name, or open Medicine Inventory for the full table.`;
+if(/faq|common|health|store|storage|fefo|cold/.test(q))return'Common healthcare supply FAQs:\n• Use FEFO: first-expiry-first-out.\n• Keep stock for lead time plus a safety buffer.\n• Insulin and some injections need cold-chain (2–8°C).\n• Never use expired medicines; return or dispose per policy.\n• Review stock weekly. This is general information, not medical advice.';
+if(/dashboard/.test(q))return'The dashboard shows: tiles for units tracked, stockout risk, expiry risk and suggested transfers; a stockout forecast; facility inventory; AI recommendations; expiry analysis; the redistribution plan and expected impact.';
+if(/how|site|work|use/.test(q))return'1) Facilities share stock, usage and expiry. 2) MediNexus calculates days of cover vs lead time. 3) It recommends transfers and purchase orders. 4) You approve every action. Start from the sidebar: Dashboard → Alerts → Intelligence → Management.';
+if(/feedback|suggest|review/.test(q))return'We would love your feedback! Scroll to the Feedback section on the website, rate us and leave a comment.';
+return null
+}
+
+async function ask(q){add(q,'u');const l=local(q);if(l){add(l,'b');return}const b=add('Thinking…','b');
+try{if(typeof claude=='undefined')throw 0;const sm=await claude.use('sample');if(!sm)throw 0;const R=rows().filter(r=>r.st!='Healthy').map(r=>`${r.m}@${r.fs}:${r.d.toFixed(1)}d`).join('; ');
+const r=await sm('You are NexusAI, the assistant of MediNexus, a medicine inventory and supply intelligence platform by Shagun Bhardwaj. City: '+city+'. Current shortages: '+R+'. Answer briefly (under 100 words). For health topics give general information only, not medical advice, and suggest a clinician. User: '+q,{cache:false,onText:({text})=>{b.textContent=text;msgs.scrollTop=msgs.scrollHeight}});b.textContent=r.text}
+catch(e){if(window.NEXUS_API_KEY){try{const rs=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':window.NEXUS_API_KEY,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:400,system:'You are NexusAI, assistant of MediNexus, a medicine inventory platform. City: '+city+'. Be brief. General health info only, not medical advice.',messages:[{role:'user',content:q}]})});const j=await rs.json();b.textContent=j.content[0].text;return}catch(x){}}b.textContent='I can help with inventory, low stock, expiring medicines, facility comparison, patients, FAQs and how MediNexus works. Try one of the buttons below.'}}
+$('#chips').innerHTML=Q.map(x=>`<span>${x}</span>`).join('');document.querySelectorAll('.chips span').forEach(s=>s.onclick=()=>ask(s.textContent));
+
+function openChat(q){$('#chat').classList.add('open');if(q)ask(q)}$('#fab').onclick=()=>$('#chat').classList.toggle('open');
+$('#cb').onclick=()=>{const v=$('#ci').value.trim();if(v){$('#ci').value='';ask(v)}};$('#ci').onkeydown=e=>{if(e.key=='Enter')$('#cb').click()};
+add('Hi! 👋 I’m NexusAI. Ask me about stock, expiry, transfers, patients, or tap a suggestion below.','b');
+
+function cu(el){const n=parseInt(el.textContent.replace(/,/g,''));if(isNaN(n)||n<2||n>1e7||/[^0-9,]/.test(el.textContent))return;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/800);el.textContent=fmt(n*k);if(k<1)requestAnimationFrame(f)})(t0)}
+
+function tick(){const R=rows(),a=R.filter(r=>r.st!='Healthy').map(r=>`<span>⚠️ ${r.m} @ ${r.fs}: ${r.d.toFixed(1)} days left</span>`).concat(R.filter(r=>r.ex>0).map(r=>`<span>⏰ ${r.m} @ ${r.fs}: ${fmt(r.ex)} units may expire</span>`)).join('')||'<span>✅ All stock healthy</span>';$('#mq').innerHTML='<div class="mt">'+a+a+'</div>'}
+
+function runSQL(){$('#sqlr').innerHTML=tbl(['facility','medicine','stock','avg_daily_use','days_left','risk'],rows().sort((a,b)=>a.d-b.d).slice(0,6).map(r=>`<tr><td>${r.fs}</td><td>${r.m}</td><td>${fmt(r.s)}</td><td>${+r.u.toFixed(2)}</td><td>${r.d.toFixed(1)}</td><td>${pill(r.st)}</td></tr>`).join(''))}
+addEventListener('scroll',()=>{const h=document.documentElement;$('#pg').style.width=(scrollY/Math.max(1,h.scrollHeight-innerHeight)*100)+'%'});
+document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.card.c');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});
+document.addEventListener('mouseout',e=>{const c=e.target.closest&&e.target.closest('.card.c');if(c)c.style.transform=''});
+
+/* ===== Backend integration (FastAPI + SQLite). Falls back to offline demo mode if the server is not running. ===== */
+let ONLINE=false;
+const api=(u,o)=>fetch(u,o).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const post=(u,b,m='POST')=>api(u,{method:m,headers:{'content-type':'application/json'},body:JSON.stringify(b)});
+const qs=()=>'?city='+encodeURIComponent(city),usr=()=>(JSON.parse(ST.get('mn_user')||'null')||{}).name||'pharmacist';
+function badge(){let b=$('#ob');if(!b){b=document.createElement('span');b.id='ob';const r=document.querySelector('.top .r');if(r)r.prepend(b)}b.className='pill '+(ONLINE?'Healthy':'High');b.textContent=ONLINE?'● FastAPI + SQLite connected':'● Offline demo mode'}
+async function sync(){try{const d=await api('/api/inventory'+qs());FC=d.fc;FS=d.fs;const fallback=CITY[city]?.m||[];M=(d.m||[]).map((m,i)=>{const f=fallback.find(x=>x.n===m.n)||fallback[i]||{};return {...m,e:(Array.isArray(m.e)&&m.e.length?m.e:f.e)||FS.map(()=>60)}});ONLINE=true;badge();landing();if($('#app').classList.contains('on'))view(cur)}catch(e){ONLINE=false;badge()}}
+const _sc=setCity;setCity=c=>{_sc(c);sync()};
+const _ed=ed;ed=(i,j,v)=>{_ed(i,j,v);if(ONLINE)post('/api/stock',{city,medicine:M[i].n,facility:FC[j],qty:Math.max(0,+v||0),user:usr()}).then(sync).catch(()=>{})};
+const _rd=resetData;resetData=()=>{ONLINE?post('/api/reset'+qs(),{}).then(sync):_rd()};    
+const _o={pred:V.pred,redis:V.redis,dec:V.dec};
+
+V.pred=async()=>{if(!ONLINE)return _o.pred();const R=await api('/api/forecast'+qs()),k=Math.min(window._m??0,M.length-1),mn=M[k].n,pm=(a,b)=>`${fmt(a)} <small style="color:var(--mut)">±${fmt(b)}</small>`;
+return `<select onchange="window._m=+this.value;view('pred')" style="max-width:260px">${M.map((x,i)=>`<option value="${i}"${i==k?' selected':''}>${x.n}</option>`).join('')}</select>
+
+<div class="card"><h3>Projected stock, next 15 days</h3>${line(Array.from({length:15},(_,i)=>'D'+i),R.filter(r=>r.medicine==mn).map((r,j)=>({n:r.short,c:[C.p,C.g,C.t][j%3],v:r.proj15})))}</div>
+
+<p style="color:var(--mut)">Forecast: damped-trend smoothing on 30 days of consumption. ± is the 80% range from demand fluctuation. Safety stock covers 95% of demand variation during supplier lead time.</p>`+
+
+tbl(['Medicine','Facility','Stock','Next 7 days','Next 15 days','Next 30 days','Safety stock','Reorder point','Days left (worst case)','Risk'],R.sort((a,b)=>a.days_left-b.days_left).map(r=>`<tr><td>${r.medicine}</td><td>${r.short}</td><td>${fmt(r.stock)}</td><td>${pm(r.f7,r.b7)}</td><td>${pm(r.f15,r.b15)}</td><td>${pm(r.f30,r.b30)}</td><td>${fmt(r.safety)}</td><td>${fmt(r.rop)}</td><td>${r.days_left.toFixed(1)} (${r.days_pess.toFixed(1)})</td><td>${pill(r.risk)}</td></tr>`).join(''))};
+
+V.redis=async()=>{if(!ONLINE)return _o.redis();const [P2,H]=await Promise.all([api('/api/transfers/proposals'+qs()),api('/api/transfers')]);
+
+const why=p=>`<details><summary style="cursor:pointer;color:var(--pri)">Why?</summary><div style="white-space:normal;min-width:340px;max-width:560px;margin-top:6px">${p.explanation.map(x=>'• '+x).join('<br>')}${p.rejected.length?'<br><b>Other donors rejected:</b><br>'+p.rejected.map(x=>'– '+x.facility+': '+x.reason).join('<br>'):''}</div></details>`;
+
+return (P2.length?'':'<div class="card">No transfers needed right now.</div>')+tbl(['Medicine','Route','Need','Transfer','Batches (earliest expiry first)','Transit','Safety checks','Explain','Action'],P2.map(p=>p.status=='Feasible'?`<tr><td>${p.medicine}</td><td>${p.from_short} → ${p.to_short}</td><td>${fmt(p.need)}</td><td><b>${fmt(p.qty)}</b></td><td>${p.batches.map(b=>`${b.batch_no}: ${b.qty}u, ${b.shelf_at_arrival}d shelf`).join('<br>')}</td><td>${p.transit_hours} h · ${Math.round(p.distance_km)} km</td><td><div style="white-space:normal;min-width:240px">${p.checks.map(c=>`<span class="pill Healthy" title="${c.detail}">✓ ${c.name}</span>`).join('')}</div></td><td>${why(p)}</td><td><button class="btn s" onclick="approveT(${p.medicine_id},${p.to_id})">Approve</button></td></tr>`:`<tr><td>${p.medicine}</td><td>→ ${p.to_short}</td><td>${fmt(p.need)}</td><td><span class="pill High">No feasible donor</span></td><td>-</td><td>-</td><td>-</td><td>${why(p)}</td><td>Order ${fmt(p.po_qty)} units</td></tr>`).join(''))+
+'<h3 style="margin-top:20px">Completed transfers</h3>'+(H.length?tbl(['#','Medicine','Route','Qty','Approved by','Time'],H.map(h=>`<tr><td>${h.id}</td><td>${h.medicine}</td><td>${h.from_f} → ${h.to_f}</td><td>${fmt(h.qty)}</td><td>${h.approved_by}</td><td>${h.created_at.replace('T',' ')}</td></tr>`).join('')):'<p style="color:var(--mut)">None yet. Every transfer is re-validated on the server before stock moves.</p>')};
+
+function approveT(m,t){post('/api/transfers/approve',{city,medicine_id:m,to_id:t,user:usr()}).then(sync).catch(()=>{$('#view').insertAdjacentHTML('afterbegin','<div class="card">Transfer was not approved: stock changed or a safety check failed.</div>')})}
+V.dec=async()=>{if(!ONLINE)return _o.dec();const I=await api('/api/insights'+qs());return I.length?`<div class="grid">${I.map(i=>`<div class="card">${pill(i.severity)}<h3 style="margin-top:8px">${i.title}</h3>${i.facts.map(f=>`<p>• ${f}</p>`).join('')}<p><b>Action:</b> ${i.action}</p></div>`).join('')}</div>`:'<div class="card">No shortage risks right now.</div>'};
+V.sim=()=>`<div class="card"><h3>What-if scenario</h3><div class="pf"><div><label class="l">Demand change (%)</label><input id="sd" type="number" value="30"></div><div><label class="l">Supplier delay (days)</label><input id="sl" type="number" value="3"></div><div class="w2"><label class="l">&nbsp;</label><button class="btn" onclick="runSim()">▶ Run simulation</button></div></div><p style="color:var(--mut);margin:0">Example: +30% demand (outbreak) and suppliers 3 days late. Uses the same forecast and transfer rules as the live system.</p></div><div id="simr"></div>`;
+function runSim(){if(!ONLINE){$('#simr').innerHTML='<div class="card" style="margin-top:14px">Start the FastAPI backend to run simulations.</div>';return}
+post('/api/simulate',{city,demand_change:+$('#sd').value||0,supplier_delay:+$('#sl').value||0}).then(r=>{const s=r.summary;$('#simr').innerHTML=`<div class="four" style="margin-top:14px">${[[s.newly_at_risk,'Lines newly at risk'],[fmt(s.units_needed),'Units needed'],[fmt(s.covered_by_transfers),'Covered by transfers'],[fmt(s.gap_to_procure),'Gap to procure']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>`+tbl(['Medicine','Facility','Days left','Risk','Extra units needed'],r.rows.map(x=>`<tr><td>${x.medicine}</td><td>${x.facility}</td><td>${x.days_before} → ${x.days_after}</td><td>${pill(x.risk_before)} → ${pill(x.risk_after)}</td><td>${fmt(x.extra_need)}</td></tr>`).join('')||'<tr><td colspan="5">No change in risk.</td></tr>')}).catch(()=>{$('#simr').innerHTML='<div class="card">Simulation failed.</div>'})}
+V.audit=async()=>{if(!ONLINE)return '<div class="card">Start the FastAPI backend to see the audit log.</div>';const A=await api('/api/audit');return tbl(['Time','User','Action','Detail'],A.map(a=>`<tr><td>${a.ts.replace('T',' ')}</td><td>${a.user}</td><td>${a.action}</td><td>${a.detail}</td></tr>`).join('')||'<tr><td colspan="4">No events yet.</td></tr>')};
+const _ask=ask;ask=async q=>{if(!ONLINE)return _ask(q);add(q,'u');const b=add('Thinking…','b');try{const r=await post('/api/chat',{city,question:q});b.textContent=r.answer+'\n\n['+(r.source=='claude'?  'Answered by Claude from live inventory data' :'Answered from live inventory data')+']'}catch(e){b.textContent=local(q)||'Backend error. Please try again.'}msgs.scrollTop=msgs.scrollHeight};
+$('#go').addEventListener('click',()=>{const u=JSON.parse(ST.get('mn_user')||'null');if(u&&ONLINE)post('/api/login',u).catch(()=>{})});
+
+/* Keep Dashboard / Alerts / Transfers in sync with the backend engine */
+let FCST=null,PROP=null;
+const _rows=rows;
+rows=function(){const R=_rows();if(!ONLINE||!FCST)return R;R.forEach(r=>{const f=FCST[r.m+'|'+r.fs];if(f){r.d=f.days_left;r.st=f.risk;r.l=f.lead;r.need=f.need;r.ex=f.units_at_risk;r.u=f.daily}});return R};
+const _trans=trans;
+trans=function(){if(!ONLINE||!PROP)return _trans();const R=rows();return PROP.filter(p=>p.status=='Feasible').map(p=>({r:R.find(x=>x.m==p.medicine&&x.fs==p.to_short),d:R.find(x=>x.m==p.medicine&&x.fs==p.from_short),q:p.qty})).filter(x=>x.r&&x.d)};
+const _sy=sync;
+sync=async function(){await _sy();if(!ONLINE){FCST=null;PROP=null;return}try{const [f,p]=await Promise.all([api('/api/forecast'+qs()),api('/api/transfers/proposals'+qs())]);FCST={};f.forEach(x=>FCST[x.medicine+'|'+x.short]=x);PROP=p}catch(e){FCST=null;PROP=null}landing();if($('#app').classList.contains('on'))view(cur)};
+
+badge();
+sync();
+</script>
+
+
+<script>
+(function(){
+  var $$=function(s){return document.querySelectorAll(s)};
+  function lab(e,t){if(!e.getAttribute('aria-label'))e.setAttribute('aria-label',t)}
+  function fix(){
+    // Clickable links and cards: keyboard (Tab + Enter) support
+    $$('a[onclick]:not([href]),.card.c,.chips span').forEach(function(e){
+      e.setAttribute('role','button');
+      if(!e.hasAttribute('tabindex'))e.tabIndex=0;
+      if(!e._kb){e._kb=1;e.addEventListener('keydown',function(k){
+        if(k.key==='Enter'||k.key===' '){k.preventDefault();e.click()}})}
+    });
+    // Star rating buttons
+    $$('#st button').forEach(function(b,i){lab(b,'Rate '+(i+1)+' out of 5')});
+    // Labels linked to their inputs (patient form, simulation)
+    $$('label.l').forEach(function(l){
+      var n=l.nextElementSibling;
+      if(n&&n.id&&/INPUT|SELECT|TEXTAREA/.test(n.tagName))l.htmlFor=n.id;
+    });
+    // Editable stock cells in the inventory table
+    $$('input.ed').forEach(function(i){
+      var td=i.closest('td'),tr=i.closest('tr'),t=i.closest('table');
+      if(td&&tr&&t)lab(i,'Stock of '+tr.cells[0].textContent+' at '+t.rows[0].cells[td.cellIndex].textContent);
+    });
+    // Any other input or select without a name
+    $$('input,select,textarea').forEach(function(e){
+      if(e.type==='checkbox'||e.type==='hidden')return;
+      if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby'))return;
+      if(e.id&&document.querySelector('label[for="'+e.id+'"]'))return;
+      lab(e,e.placeholder||(e.tagName==='SELECT'?'Choose an option':'Input'));
+    });
+    // Charts: describe them; decorative icons: hide
+    $$('svg.ch').forEach(function(s){
+      var h=s.closest('.card');h=h&&h.querySelector('h3');
+      s.setAttribute('role','img');lab(s,'Chart: '+(h?h.textContent:'data'));
+    });
+    $$('svg:not(.ch)').forEach(function(s){s.setAttribute('aria-hidden','true')});
+    // Current page in sidebar
+    $$('#nav a').forEach(function(a){
+      if(a.classList.contains('on'))a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  function once(s,o){var e=document.querySelector(s);if(e)for(var k in o)e.setAttribute(k,o[k])}
+  once('#av',{'aria-label':'Account menu'});
+  once('#nav',{'role':'navigation','aria-label':'Command Center menu'});
+  once('header nav',{'aria-label':'Main'});
+  once('#msgs',{'role':'log','aria-live':'polite'});
+  once('#chat',{'role':'dialog','aria-label':'NexusAI chat'});
+  once('#modal',{'role':'dialog','aria-modal':'true','aria-label':'Sign in'});
+  once('#splash',{'aria-hidden':'true'});
+  once('#er',{'role':'alert'});
+  once('#fo',{'role':'status'});
+  once('#pe2',{'role':'alert'});
+  // Escape key closes chat and sign-in popup
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      var m=document.getElementById('modal'),c=document.getElementById('chat');
+      if(m)m.classList.remove('open');if(c)c.classList.remove('open');
+    }
+  });
+  var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(fix,60)})
+    .observe(document.body,{childList:true,subtree:true});
+  fix();
+})();
+</script>
+
+</body>
+</html>

@@ -65,7 +65,8 @@ class LoginIn(BaseModel):
     email: str = Field(min_length=3, max_length=100)
 
 
-def rows_or_404(city):
+def rows_or_404(city: str) -> list:
+    """Return forecast rows for a city or raise 404 if it is unknown."""
     rows = engine.build_rows(city)
     if not rows:
         raise HTTPException(404, "Unknown city")
@@ -87,6 +88,7 @@ def css():
 
 @app.get("/api/health")
 def health():
+    """Report that the API is up and whether the AI key is configured."""
     return {"ok": True, "ai": bool(genai and os.getenv("GEMINI_API_KEY"))}
 
 
@@ -185,6 +187,7 @@ def set_stock(b: StockIn):
 
 @app.get("/api/forecast")
 def forecast(city: str = "Gurugram"):
+    """Stock coverage and shortage risk for every facility and medicine."""
     return [engine.public(r) for r in rows_or_404(city)]
 
 
@@ -208,6 +211,8 @@ def expiry(city: str = "Gurugram"):
 
 @app.get("/api/transfers/proposals")
 def proposals(city: str = "Gurugram"):
+    """Suggested stock transfers between facilities."""
+    rows_or_404(city)
     return engine.proposals(city)
 
 
@@ -217,11 +222,12 @@ def approve(b: ApproveIn):
     try:
         return engine.apply_transfer(b.city, b.medicine_id, b.to_id, b.user)
     except ValueError as exc:
-        raise HTTPException(409, str(exc))
+        raise HTTPException(409, str(exc)) from exc
 
 
 @app.get("/api/transfers")
 def transfers():
+    """Latest 20 transfers."""
     with db.get() as c:
         rows = c.execute(
             """
@@ -241,11 +247,14 @@ def transfers():
 
 @app.get("/api/insights")
 def insights(city: str = "Gurugram"):
+    """Summary insights for a city."""
+    rows_or_404(city)
     return engine.insights(city)
 
 
 @app.post("/api/simulate")
 def simulate(b: SimIn):
+    """Simulate a demand change and supplier delay."""
     return engine.simulate(
         b.city,
         1 + b.demand_change / 100,
@@ -288,6 +297,7 @@ def login(b: LoginIn):
 
 @app.post("/api/reset")
 def reset(city: str = "Gurugram"):
+    """Restore the demo data for a city."""
     with db.get() as c:
         db.seed_city(c, city)
         db.audit(c, "system", "RESET", city)
@@ -311,7 +321,8 @@ SYSTEM = (
 )
 
 
-def detect_intent(question):
+def detect_intent(question: str) -> str:
+    """Classify a question into feedback, expiry, transfer, forecast, hospital_stock or shortage."""
     q = " ".join(
         question.lower().replace("-", " ").replace("_", " ").split()
     )
@@ -416,9 +427,8 @@ def detect_intent(question):
     return "shortage"
 
 
-def context(city):
-    rows = engine.build_rows(city)
-
+def context(city: str, rows: list) -> dict:
+    """Build the live-data context sent to the AI or the rules engine."""
     risky_rows = sorted(
         (row for row in rows if row.get("risk") != "Healthy"),
         key=lambda row: row.get("days_left", 999999),
@@ -507,7 +517,8 @@ def context(city):
     }
 
 
-def rules_answer(question, data):
+def rules_answer(question: str, data: dict) -> str:
+    """Answer without an AI key, using simple rules on the live data."""
     intent = detect_intent(question)
 
     if intent == "feedback":
@@ -630,8 +641,9 @@ def rules_answer(question, data):
 
 @app.post("/api/chat")
 def chat(b: ChatIn):
-    rows_or_404(b.city)
-    data = context(b.city)
+    """Answer a question with Gemini if a key is set, else with local rules."""
+    rows = rows_or_404(b.city)
+    data = context(b.city, rows)
     intent = detect_intent(b.question)
 
     key = os.getenv("GEMINI_API_KEY")

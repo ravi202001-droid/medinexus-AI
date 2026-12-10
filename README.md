@@ -7,7 +7,7 @@
 
 - **Live Website (Render):** https://medinexus-project.onrender.com/
 - **API Docs (live):** https://medinexus-project.onrender.com/docs
-- **GitHub Repository:** https://github.com/ShagunBhardwaj12-hub/MediNexus-AI
+- **GitHub Repository:** https://github.com/ravi202001-droid/medinexus-AI
 
 
 ## 🎯 Problem Statement
@@ -360,6 +360,6 @@ MediNexus is a demonstration and development project. It uses demo and simulated
 ## 👩‍💻 Author
 
 **Shagun Bhardwaj**
-GitHub: [shagunbhardwaj12-hub](https://github.com/shagunbhardwaj12-hub)
+GitHub: https://github.com/ravi202001-droid/medinexus-AI 
 
 *MediNexus: Smarter Medicine Distribution. Less Waste. Better Healthcare.* 
